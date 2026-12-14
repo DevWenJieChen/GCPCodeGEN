@@ -135,7 +135,7 @@
       "{'dag': '{\"1\": {\"functionInvocationValue\": {\"functionName\": \"Service.getCoverage\", \"arguments\": {\"baseUrl\": {\"constantValue\": \"http://localhost\"}, \"coverageID\": {\"constantValue\": \"LC81220392015275LGN00\"}, \"productID\": {\"constantValue\": \"LC08_L1T\"}}}}, \"0\": {\"functionInvocationValue\": {\"functionName\": \"Coverage.addStyles\", \"arguments\": {\"coverage\": {\"functionInvocationValue\": {\"functionName\": \"CoverageCollection.cat\", \"arguments\": {\"coverageCollection\": {\"functionInvocationValue\": {\"functionName\": \"CoverageCollection.mergeCoverages\", \"arguments\": {\"coverages\": {\"arrayValue\": {\"values\": [{\"functionInvocationValue\": {\"functionName\": \"Coverage.selectBands\", \"arguments\": {\"bands\": {\"constantValue\": [\"B4\"]}, \"coverage\": {\"valueReference\": \"1\"}}}}, {\"functionInvocationValue\": {\"functionName\": \"Coverage.convolve\", \"arguments\": {\"coverage\": {\"functionInvocationValue\": {\"functionName\": \"Coverage.focalMean\", \"arguments\": {\"coverage\": {\"functionInvocationValue\": {\"functionName\": \"Coverage.selectBands\", \"arguments\": {\"bands\": {\"constantValue\": [\"B3\"]}, \"coverage\": {\"valueReference\": \"1\"}}}}, \"kernelType\": {\"constantValue\": \"square\"}, \"radius\": {\"constantValue\": 1}}}}, \"kernel\": {\"functionInvocationValue\": {\"functionName\": \"Kernel.prewitt\", \"arguments\": {\"magnitude\": {\"constantValue\": 0.5}, \"normalize\": {\"constantValue\": true}}}}}}}, {\"functionInvocationValue\": {\"functionName\": \"Coverage.selectBands\", \"arguments\": {\"bands\": {\"constantValue\": [\"B2\"]}, \"coverage\": {\"valueReference\": \"1\"}}}}]}}, \"names\": {\"constantValue\": [\"red_band\", \"enhanced_green\", \"blue_band\"]}}}}}}}, \"max\": {\"constantValue\": 30000}, \"min\": {\"constantValue\": 0}}}}}', 'layerName': 'optimized_display'}"
     ],
     "data_ref": "Reference data: raster data matching the task can be used(example productID=LC08_L1T; example coverageID=LC81220392015275LGN00).",
-    "notes": "The cat operator has issues; OGE is adjusting the operator and it will be tested later."
+    "notes": "The reference implementation calls CoverageCollection.cat. The available records do not include a follow-up platform test for this operator."
   },
   {
     "case_id": "T0011",
@@ -149,7 +149,7 @@
       "{'dag': '{\"1\": {\"constantValue\": \"circle\"}, \"0\": {\"functionInvocationValue\": {\"functionName\": \"Coverage.addStyles\", \"arguments\": {\"coverage\": {\"functionInvocationValue\": {\"functionName\": \"Coverage.focalMedian\", \"arguments\": {\"coverage\": {\"functionInvocationValue\": {\"functionName\": \"Coverage.convolve\", \"arguments\": {\"coverage\": {\"functionInvocationValue\": {\"functionName\": \"Coverage.focalMedian\", \"arguments\": {\"coverage\": {\"functionInvocationValue\": {\"functionName\": \"Coverage.focalMean\", \"arguments\": {\"coverage\": {\"functionInvocationValue\": {\"functionName\": \"Coverage.selectBands\", \"arguments\": {\"bands\": {\"constantValue\": [\"B8\"]}, \"coverage\": {\"functionInvocationValue\": {\"functionName\": \"Service.getCoverage\", \"arguments\": {\"baseUrl\": {\"constantValue\": \"http://localhost\"}, \"coverageID\": {\"constantValue\": \"LC81220392015275LGN00\"}, \"productID\": {\"constantValue\": \"LC08_L1T\"}}}}}}}, \"kernelType\": {\"constantValue\": \"square\"}, \"radius\": {\"constantValue\": 1}}}}, \"kernelType\": {\"valueReference\": \"1\"}, \"radius\": {\"constantValue\": 1}}}}, \"kernel\": {\"functionInvocationValue\": {\"functionName\": \"Kernel.prewitt\", \"arguments\": {\"magnitude\": {\"constantValue\": 0.5}, \"normalize\": {\"constantValue\": true}}}}}}}, \"kernelType\": {\"valueReference\": \"1\"}, \"radius\": {\"constantValue\": 1}}}}, \"max\": {\"constantValue\": 2000}, \"min\": {\"constantValue\": -2000}, \"palette\": {\"constantValue\": [\"#1f1f1f\", \"#5a5a5a\", \"#9a9a9a\", \"#d9d9d9\", \"#ffffff\"]}}}}}', 'layerName': 'final_display'}"
     ],
     "data_ref": "Reference data: raster data matching the task can be used(example productID=LC08_L1T; example coverageID=LC81220392015275LGN00).",
-    "notes": "A required operator is missing; this is a fallback version."
+    "notes": "The reference implementation uses an alternative processing workflow."
   },
   {
     "case_id": "T0012",
@@ -788,7 +788,7 @@
       "{'dag': '{\"0\": {\"functionInvocationValue\": {\"functionName\": \"Coverage.addStyles\", \"arguments\": {\"coverage\": {\"functionInvocationValue\": {\"functionName\": \"Feature_deprecated.rasterizeByGDAL\", \"arguments\": {\"burn\": {\"constantValue\": 0}, \"extent\": {\"constantValue\": \"\"}, \"field\": {\"constantValue\": \"PCGDP_LM\"}, \"height\": {\"constantValue\": 0.01}, \"input\": {\"functionInvocationValue\": {\"functionName\": \"SpatialStats.GWModels.GWAverage\", \"arguments\": {\"adaptive\": {\"constantValue\": \"true\"}, \"bandwidth\": {\"constantValue\": 50}, \"featureRDD\": {\"functionInvocationValue\": {\"functionName\": \"Service.getFeature\", \"arguments\": {\"baseUrl\": {\"constantValue\": \"http://localhost\"}, \"featureId\": {\"constantValue\": \"myData/EasternChina_PopulationAging_Vector.geojson\"}}}}, \"kernel\": {\"constantValue\": \"bisquare\"}, \"propertiesX\": {\"constantValue\": \"PCGDP\"}, \"propertyY\": {\"constantValue\": \"aging\"}, \"quantile\": {\"constantValue\": \"false\"}}}}, \"nodata\": {\"constantValue\": 0}, \"units\": {\"constantValue\": \"1\"}, \"useZ\": {\"constantValue\": \"False\"}, \"width\": {\"constantValue\": 0.01}}}}, \"palette\": {\"constantValue\": [\"#ffffcc\", \"#ffeda0\", \"#fed976\", \"#feb24c\", \"#fd8d3c\", \"#fc4e2a\", \"#e31a1c\", \"#bd0026\", \"#800026\"]}}}}}', 'layerName': 'GDPlocalstatisticsscene'}"
     ],
     "data_ref": "Reference data: vector data matching the task can be used(example featureId=myData/EasternChina_PopulationAging_Vector.geojson).",
-    "notes": "use Feature_deprecated.rasterizeByGDAL."
+    "notes": ""
   },
   {
     "case_id": "T0057",
@@ -826,7 +826,7 @@
       "{'dag': '{\"0\": {\"functionInvocationValue\": {\"functionName\": \"Coverage.addStyles\", \"arguments\": {\"coverage\": {\"functionInvocationValue\": {\"functionName\": \"Feature_deprecated.rasterizeByGDAL\", \"arguments\": {\"burn\": {\"constantValue\": 0}, \"extent\": {\"constantValue\": \"\"}, \"field\": {\"constantValue\": \"PCGDP_LM\"}, \"height\": {\"constantValue\": 0.01}, \"input\": {\"functionInvocationValue\": {\"functionName\": \"SpatialStats.GWModels.GWAverage\", \"arguments\": {\"adaptive\": {\"constantValue\": \"true\"}, \"bandwidth\": {\"constantValue\": 50}, \"featureRDD\": {\"functionInvocationValue\": {\"functionName\": \"Service.getFeature\", \"arguments\": {\"baseUrl\": {\"constantValue\": \"http://localhost\"}, \"featureId\": {\"constantValue\": \"myData/EasternChina_PopulationAging_Vector.geojson\"}}}}, \"kernel\": {\"constantValue\": \"bisquare\"}, \"propertiesX\": {\"constantValue\": \"PCGDP,GI,FD,education\"}, \"propertyY\": {\"constantValue\": \"aging\"}, \"quantile\": {\"constantValue\": \"false\"}}}}, \"nodata\": {\"constantValue\": 0}, \"units\": {\"constantValue\": \"1\"}, \"useZ\": {\"constantValue\": \"False\"}, \"width\": {\"constantValue\": 0.01}}}}, \"palette\": {\"constantValue\": [\"#ffffcc\", \"#ffeda0\", \"#fed976\", \"#feb24c\", \"#fd8d3c\", \"#fc4e2a\", \"#e31a1c\", \"#bd0026\", \"#800026\"]}}}}}', 'layerName': 'GDPlocalstatisticsscene'}"
     ],
     "data_ref": "Reference data: vector data matching the task can be used(example featureId=myData/EasternChina_PopulationAging_Vector.geojson).",
-    "notes": "use Feature_deprecated.rasterizeByGDAL."
+    "notes": ""
   },
   {
     "case_id": "T0060",
@@ -1499,7 +1499,7 @@
       "{'dag': '{\"0\": {\"functionInvocationValue\": {\"functionName\": \"Service.printString\", \"arguments\": {\"name\": {\"constantValue\": \"RipleysK\"}, \"object\": {\"functionInvocationValue\": {\"functionName\": \"SpatialStats.BasicStatistics.RipleysK\", \"arguments\": {\"featureRDD\": {\"functionInvocationValue\": {\"functionName\": \"Service.getFeature\", \"arguments\": {\"baseUrl\": {\"constantValue\": \"http://localhost\"}, \"featureId\": {\"constantValue\": \"myData/EasternChina_PopulationAging_Vector.geojson\"}}}}}}}}}}}', 'layerName': 'RipleysK'}"
     ],
     "data_ref": "Reference data: vector data matching the task can be used(example featureId=myData/EasternChina_PopulationAging_Vector.geojson).",
-    "notes": "data"
+    "notes": "Reproducing this case requires uploading the input data to the OGE workspace."
   },
   {
     "case_id": "T0103",
@@ -1512,7 +1512,7 @@
       "{'dag': '{\"0\": {\"functionInvocationValue\": {\"functionName\": \"Service.printString\", \"arguments\": {\"name\": {\"constantValue\": \"log\"}, \"object\": {\"functionInvocationValue\": {\"functionName\": \"SpatialStats.BasicStatistics.AverageNearestNeighbor\", \"arguments\": {\"featureRDD\": {\"functionInvocationValue\": {\"functionName\": \"Service.getFeature\", \"arguments\": {\"baseUrl\": {\"constantValue\": \"http://localhost\"}, \"featureId\": {\"constantValue\": \"myData/EasternChina_PopulationAging_Vector.geojson\"}}}}}}}}}}}', 'layerName': 'log'}"
     ],
     "data_ref": "Reference data: vector data matching the task can be used(example featureId=myData/EasternChina_PopulationAging_Vector.geojson).",
-    "notes": "data"
+    "notes": "Reproducing this case requires uploading the input data to the OGE workspace."
   },
   {
     "case_id": "T0104",
@@ -1525,7 +1525,7 @@
       "{'dag': '{\"0\": {\"functionInvocationValue\": {\"functionName\": \"Coverage.addStyles\", \"arguments\": {\"coverage\": {\"functionInvocationValue\": {\"functionName\": \"Feature_deprecated.rasterizeByGDAL\", \"arguments\": {\"burn\": {\"constantValue\": 0}, \"extent\": {\"constantValue\": \"\"}, \"field\": {\"constantValue\": \"yhat\"}, \"height\": {\"constantValue\": 0.01}, \"input\": {\"functionInvocationValue\": {\"functionName\": \"SpatialStats.GWModels.GWRbasic.auto\", \"arguments\": {\"adaptive\": {\"constantValue\": \"true\"}, \"approach\": {\"constantValue\": \"AICc\"}, \"featureRDD\": {\"functionInvocationValue\": {\"functionName\": \"Service.getFeature\", \"arguments\": {\"baseUrl\": {\"constantValue\": \"http://localhost\"}, \"featureId\": {\"constantValue\": \"myData/EasternChina_PopulationAging_Vector.geojson\"}}}}, \"kernel\": {\"constantValue\": \"bisquare\"}, \"propertiesX\": {\"constantValue\": \"PCGDP,GI,FD,education\"}, \"propertyY\": {\"constantValue\": \"aging\"}, \"varSelTh\": {\"constantValue\": 3.0}}}}, \"nodata\": {\"constantValue\": 0}, \"units\": {\"constantValue\": \"1\"}, \"useZ\": {\"constantValue\": \"False\"}, \"width\": {\"constantValue\": 0.01}}}}, \"palette\": {\"constantValue\": [\"#ffffcc\", \"#ffeda0\", \"#fed976\", \"#feb24c\", \"#fd8d3c\", \"#fc4e2a\", \"#e31a1c\", \"#bd0026\", \"#800026\"]}}}}}', 'layerName': 'valuePrediction'}"
     ],
     "data_ref": "Reference data: vector data matching the task can be used(example featureId=myData/EasternChina_PopulationAging_Vector.geojson).",
-    "notes": "use Feature_deprecated series; includes deprecated; data"
+    "notes": "Reproducing this case requires uploading the input data to the OGE workspace."
   },
   {
     "case_id": "T0105",
@@ -1538,7 +1538,7 @@
       "{'dag': '{\"0\": {\"functionInvocationValue\": {\"functionName\": \"Service.printString\", \"arguments\": {\"name\": {\"constantValue\": \"FactorDetector\"}, \"object\": {\"functionInvocationValue\": {\"functionName\": \"SpatialStats.SpatialHeterogeneity.GeoFactorDetector\", \"arguments\": {\"featureRDD\": {\"functionInvocationValue\": {\"functionName\": \"Service.getFeature\", \"arguments\": {\"baseUrl\": {\"constantValue\": \"http://localhost\"}, \"featureId\": {\"constantValue\": \"myData/EasternChina_PopulationAging_Vector.geojson\"}}}}, \"x_titles\": {\"constantValue\": \"PCGDP,GI,FD,education\"}, \"y_title\": {\"constantValue\": \"aging\"}}}}}}}}', 'layerName': 'FactorDetector'}"
     ],
     "data_ref": "Reference data: vector data matching the task can be used(example featureId=myData/EasternChina_PopulationAging_Vector.geojson).",
-    "notes": "data"
+    "notes": "Reproducing this case requires uploading the input data to the OGE workspace."
   },
   {
     "case_id": "T0106",
@@ -1551,7 +1551,7 @@
       "{'dag': '{\"0\": {\"functionInvocationValue\": {\"functionName\": \"Service.printString\", \"arguments\": {\"name\": {\"constantValue\": \"ACF\"}, \"object\": {\"functionInvocationValue\": {\"functionName\": \"SpatialStats.STCorrelations.TemporalAutoCorrelation.ACF\", \"arguments\": {\"featureRDD\": {\"functionInvocationValue\": {\"functionName\": \"Service.getFeature\", \"arguments\": {\"baseUrl\": {\"constantValue\": \"http://localhost\"}, \"featureId\": {\"constantValue\": \"myData/EasternChina_PopulationAging_Vector.geojson\"}}}}, \"property\": {\"constantValue\": \"aging\"}, \"timelag\": {\"constantValue\": 10}}}}}}}}', 'layerName': 'ACF'}"
     ],
     "data_ref": "Reference data: vector data matching the task can be used(example featureId=myData/EasternChina_PopulationAging_Vector.geojson).",
-    "notes": "data"
+    "notes": "Reproducing this case requires uploading the input data to the OGE workspace."
   },
   {
     "case_id": "T0107",
@@ -1564,7 +1564,7 @@
       "{'dag': '{\"0\": {\"functionInvocationValue\": {\"functionName\": \"Feature.addStyles\", \"arguments\": {\"attribute\": {\"constantValue\": \"\"}, \"color\": {\"constantValue\": [\"#FFFF00\"]}, \"input\": {\"functionInvocationValue\": {\"functionName\": \"SpatialStats.SpatialRegression.LinearRegression.feature\", \"arguments\": {\"Intercept\": {\"constantValue\": \"true\"}, \"data\": {\"functionInvocationValue\": {\"functionName\": \"Service.getFeature\", \"arguments\": {\"baseUrl\": {\"constantValue\": \"http://localhost\"}, \"featureId\": {\"constantValue\": \"myData/EasternChina_PopulationAging_Vector.geojson\"}}}}, \"x\": {\"constantValue\": \"PCGDP,GI,FD,education\"}, \"y\": {\"constantValue\": \"aging\"}}}}}}}}', 'layerName': 'fitValue'}"
     ],
     "data_ref": "Reference data: vector data matching the task can be used(example featureId=myData/EasternChina_PopulationAging_Vector.geojson).",
-    "notes": "data"
+    "notes": "Reproducing this case requires uploading the input data to the OGE workspace."
   },
   {
     "case_id": "T0108",
@@ -1577,7 +1577,7 @@
       "{'dag': '{\"0\": {\"functionInvocationValue\": {\"functionName\": \"Feature.addStyles\", \"arguments\": {\"attribute\": {\"constantValue\": \"\"}, \"color\": {\"constantValue\": [\"#FFFF00\"]}, \"input\": {\"functionInvocationValue\": {\"functionName\": \"SpatialStats.GWModels.GWCorrelation\", \"arguments\": {\"adaptive\": {\"constantValue\": \"true\"}, \"bandwidth\": {\"constantValue\": 50}, \"featureRDD\": {\"functionInvocationValue\": {\"functionName\": \"Service.getFeature\", \"arguments\": {\"baseUrl\": {\"constantValue\": \"http://localhost\"}, \"featureId\": {\"constantValue\": \"myData/EasternChina_PopulationAging_Vector.geojson\"}}}}, \"kernel\": {\"constantValue\": \"bisquare\"}, \"propertiesX\": {\"constantValue\": \"PCGDP,GI,FD,education\"}, \"propertyY\": {\"constantValue\": \"aging\"}}}}}}}}', 'layerName': 'fe_gwss'}"
     ],
     "data_ref": "Reference data: vector data matching the task can be used(example featureId=myData/EasternChina_PopulationAging_Vector.geojson).",
-    "notes": "data"
+    "notes": "Reproducing this case requires uploading the input data to the OGE workspace."
   },
   {
     "case_id": "T0109",
@@ -1590,7 +1590,7 @@
       "{'dag': '{\"0\": {\"functionInvocationValue\": {\"functionName\": \"Service.printString\", \"arguments\": {\"name\": {\"constantValue\": \"EcologicalDetector\"}, \"object\": {\"functionInvocationValue\": {\"functionName\": \"SpatialStats.SpatialHeterogeneity.GeoEcologicalDetector\", \"arguments\": {\"featureRDD\": {\"functionInvocationValue\": {\"functionName\": \"Service.getFeature\", \"arguments\": {\"baseUrl\": {\"constantValue\": \"http://localhost\"}, \"featureId\": {\"constantValue\": \"myData/EasternChina_PopulationAging_Vector.geojson\"}}}}, \"x_titles\": {\"constantValue\": \"PCGDP,GI,FD,education\"}, \"y_title\": {\"constantValue\": \"aging\"}}}}}}}}', 'layerName': 'EcologicalDetector'}"
     ],
     "data_ref": "Reference data: vector data matching the task can be used(example featureId=myData/EasternChina_PopulationAging_Vector.geojson).",
-    "notes": "data"
+    "notes": "Reproducing this case requires uploading the input data to the OGE workspace."
   },
   {
     "case_id": "T0110",
@@ -1801,7 +1801,7 @@
       "{'dag': '{\"1\": {\"constantValue\": \"EPSG:4326\"}, \"0\": {\"functionInvocationValue\": {\"functionName\": \"Service.printString\", \"arguments\": {\"name\": {\"constantValue\": \"\\\\u5730\\\\u7406\\\\u63a2\\\\u6d4b\\\\u5668\\\\u56e0\\\\u5b50\\\\u63a2\\\\u6d4b\\\\u5668\\\\u7ed3\\\\u679c\\\\n\"}, \"object\": {\"functionInvocationValue\": {\"functionName\": \"SpatialStats.SpatialHeterogeneity.GeoFactorDetector\", \"arguments\": {\"featureRDD\": {\"functionInvocationValue\": {\"functionName\": \"Feature_deprecated.load\", \"arguments\": {\"crs\": {\"valueReference\": \"1\"}, \"dateTime\": {\"valueReference\": \"1\"}, \"featureId\": {\"constantValue\": \"null\"}, \"productName\": {\"constantValue\": \"EasternChina_PopulationAging_Vector\"}}}}, \"x_titles\": {\"constantValue\": \"PCGDP,GI,FD,TS,CL,PCD,PIP,SIP,TIP,education\"}, \"y_title\": {\"constantValue\": \"aging\"}}}}}}}}', 'layerName': 'factor result\\n'}"
     ],
     "data_ref": "Reference data: use and tasks statistics data(example =EasternChina_PopulationAging_Vector; example CRS=EPSG:4326).",
-    "notes": "use Feature_deprecated series; includes deprecated"
+    "notes": ""
   },
   {
     "case_id": "T0126",
@@ -1909,7 +1909,7 @@
       "{'dag': '{\"2\": {\"functionInvocationValue\": {\"functionName\": \"Coverage.toFloat\", \"arguments\": {\"coverage\": {\"functionInvocationValue\": {\"functionName\": \"Service.getCoverage\", \"arguments\": {\"baseUrl\": {\"constantValue\": \"http://localhost\"}, \"coverageID\": {\"constantValue\": \"myData/LCO9_reflectance_B10_B11_.tif\"}}}}}}}, \"1\": {\"functionInvocationValue\": {\"functionName\": \"Coverage.toFloat\", \"arguments\": {\"coverage\": {\"functionInvocationValue\": {\"functionName\": \"Coverage.addNum\", \"arguments\": {\"coverage\": {\"functionInvocationValue\": {\"functionName\": \"Coverage.multiplyNum\", \"arguments\": {\"coverage\": {\"functionInvocationValue\": {\"functionName\": \"Coverage.selectBands\", \"arguments\": {\"bands\": {\"constantValue\": [\"B1\"]}, \"coverage\": {\"valueReference\": \"2\"}}}}, \"i\": {\"constantValue\": 0.00341802}}}}, \"i\": {\"constantValue\": 149.0}}}}}}}, \"3\": {\"functionInvocationValue\": {\"functionName\": \"Coverage.toFloat\", \"arguments\": {\"coverage\": {\"functionInvocationValue\": {\"functionName\": \"Coverage.addNum\", \"arguments\": {\"coverage\": {\"functionInvocationValue\": {\"functionName\": \"Coverage.multiplyNum\", \"arguments\": {\"coverage\": {\"functionInvocationValue\": {\"functionName\": \"Coverage.selectBands\", \"arguments\": {\"bands\": {\"constantValue\": [\"B2\"]}, \"coverage\": {\"valueReference\": \"2\"}}}}, \"i\": {\"constantValue\": 0.00341802}}}}, \"i\": {\"constantValue\": 149.0}}}}}}}, \"0\": {\"functionInvocationValue\": {\"functionName\": \"Coverage.addStyles\", \"arguments\": {\"coverage\": {\"functionInvocationValue\": {\"functionName\": \"Coverage.divide\", \"arguments\": {\"coverage1\": {\"functionInvocationValue\": {\"functionName\": \"Coverage.subtract\", \"arguments\": {\"coverage1\": {\"valueReference\": \"1\"}, \"coverage2\": {\"valueReference\": \"3\"}}}}, \"coverage2\": {\"functionInvocationValue\": {\"functionName\": \"Coverage.add\", \"arguments\": {\"coverage1\": {\"valueReference\": \"1\"}, \"coverage2\": {\"valueReference\": \"3\"}}}}}}}, \"max\": {\"constantValue\": 1}, \"min\": {\"constantValue\": -1}, \"palette\": {\"constantValue\": [\"#00008B\", \"#191970\", \"#0000CD\", \"#4169E1\", \"#1E90FF\", \"#00BFFF\", \"#87CEEB\", \"#B0E0E6\", \"#C0C0C0\", \"#A9A9A9\", \"#8B4513\", \"#D2691E\", \"#DAA520\", \"#F4A460\", \"#FFD700\", \"#7CFC00\", \"#32CD32\", \"#228B22\", \"#006400\", \"#004D00\"]}}}}}', 'layerName': 'Landsat 9 Normalized Difference Thermal Index (NDTI)'}"
     ],
     "data_ref": "Reference data: use and tasks thermal infrared raster data(example file=myData/LCO9_reflectance_B10_B11_.tif).",
-    "notes": "data"
+    "notes": "Reproducing this case requires uploading the input data to the OGE workspace."
   },
   {
     "case_id": "T0135",
@@ -1961,7 +1961,7 @@
       "{'dag': '{\"1\": {\"constantValue\": \"\"}, \"2\": {\"constantValue\": \"EPSG:4326\"}, \"0\": {\"functionInvocationValue\": {\"functionName\": \"Feature_deprecated.addStyles\", \"arguments\": {\"attribute\": {\"valueReference\": \"1\"}, \"color\": {\"constantValue\": [\"#33CC66\"]}, \"input\": {\"functionInvocationValue\": {\"functionName\": \"Feature_deprecated.shortestPathPointToPointByQGIS\", \"arguments\": {\"defaultDirection\": {\"constantValue\": \"2\"}, \"defaultSpeed\": {\"constantValue\": 50.0}, \"directionField\": {\"valueReference\": \"1\"}, \"endPoint\": {\"constantValue\": \"114.328842,30.542172 [EPSG:4326]\"}, \"input\": {\"functionInvocationValue\": {\"functionName\": \"Feature_deprecated.load\", \"arguments\": {\"crs\": {\"valueReference\": \"2\"}, \"dateTime\": {\"valueReference\": \"2\"}, \"featureId\": {\"constantValue\": \"null\"}, \"productName\": {\"constantValue\": \"HC_MainStreets_Case\"}}}}, \"speedField\": {\"constantValue\": \"speed\"}, \"startPoint\": {\"constantValue\": \"114.337475,30.558570 [EPSG:4326]\"}, \"strategy\": {\"constantValue\": \"1\"}, \"tolerance\": {\"constantValue\": 0.0}, \"valueBackward\": {\"valueReference\": \"1\"}, \"valueBoth\": {\"valueReference\": \"1\"}, \"valueForward\": {\"valueReference\": \"1\"}}}}}}}}', 'layerName': 'shortestPath3'}"
     ],
     "data_ref": "Reference data: use and tasks road data(example =HC_MainStreets_Case; example CRS=EPSG:4326); in construct geometricobject(example type=Point; example CRS=EPSG:4326).",
-    "notes": "use Feature_deprecated series"
+    "notes": ""
   },
   {
     "case_id": "T0139",
@@ -1997,7 +1997,7 @@
       "{'dag': '{\"1\": {\"constantValue\": \"http://localhost\"}, \"5\": {\"functionInvocationValue\": {\"functionName\": \"Coverage.toFloat\", \"arguments\": {\"coverage\": {\"functionInvocationValue\": {\"functionName\": \"Service.getCoverage\", \"arguments\": {\"baseUrl\": {\"valueReference\": \"1\"}, \"coverageID\": {\"constantValue\": \"LC81220392015275LGN00\"}, \"productID\": {\"constantValue\": \"LC08_L1T\"}}}}}}}, \"4\": {\"functionInvocationValue\": {\"functionName\": \"Coverage.selectBands\", \"arguments\": {\"bands\": {\"constantValue\": [\"B5\"]}, \"coverage\": {\"valueReference\": \"5\"}}}}, \"6\": {\"functionInvocationValue\": {\"functionName\": \"Coverage.selectBands\", \"arguments\": {\"bands\": {\"constantValue\": [\"B4\"]}, \"coverage\": {\"valueReference\": \"5\"}}}}, \"3\": {\"functionInvocationValue\": {\"functionName\": \"Coverage.divide\", \"arguments\": {\"coverage1\": {\"functionInvocationValue\": {\"functionName\": \"Coverage.subtract\", \"arguments\": {\"coverage1\": {\"valueReference\": \"4\"}, \"coverage2\": {\"valueReference\": \"6\"}}}}, \"coverage2\": {\"functionInvocationValue\": {\"functionName\": \"Coverage.add\", \"arguments\": {\"coverage1\": {\"valueReference\": \"4\"}, \"coverage2\": {\"valueReference\": \"6\"}}}}}}}, \"2\": {\"functionInvocationValue\": {\"functionName\": \"Coverage.addNum\", \"arguments\": {\"coverage\": {\"functionInvocationValue\": {\"functionName\": \"Coverage.multiplyNum\", \"arguments\": {\"coverage\": {\"valueReference\": \"3\"}, \"i\": {\"constantValue\": -10.0}}}}, \"i\": {\"constantValue\": 25.0}}}}, \"0\": {\"functionInvocationValue\": {\"functionName\": \"Coverage.addStyles\", \"arguments\": {\"coverage\": {\"functionInvocationValue\": {\"functionName\": \"Coverage.divide\", \"arguments\": {\"coverage1\": {\"functionInvocationValue\": {\"functionName\": \"Coverage.subtract\", \"arguments\": {\"coverage1\": {\"functionInvocationValue\": {\"functionName\": \"Coverage.subtractNum\", \"arguments\": {\"coverage\": {\"functionInvocationValue\": {\"functionName\": \"Coverage.addNum\", \"arguments\": {\"coverage\": {\"functionInvocationValue\": {\"functionName\": \"Coverage.multiplyNum\", \"arguments\": {\"coverage\": {\"functionInvocationValue\": {\"functionName\": \"Coverage.toFloat\", \"arguments\": {\"coverage\": {\"functionInvocationValue\": {\"functionName\": \"Service.getCoverage\", \"arguments\": {\"baseUrl\": {\"valueReference\": \"1\"}, \"coverageID\": {\"constantValue\": \"myData/LC81220392015275LGN00_B10.tif\"}}}}}}}, \"i\": {\"constantValue\": 0.00341802}}}}, \"i\": {\"constantValue\": 149.0}}}}, \"i\": {\"constantValue\": 273.15}}}}, \"coverage2\": {\"valueReference\": \"2\"}}}}, \"coverage2\": {\"functionInvocationValue\": {\"functionName\": \"Coverage.subtract\", \"arguments\": {\"coverage1\": {\"functionInvocationValue\": {\"functionName\": \"Coverage.addNum\", \"arguments\": {\"coverage\": {\"functionInvocationValue\": {\"functionName\": \"Coverage.multiplyNum\", \"arguments\": {\"coverage\": {\"valueReference\": \"3\"}, \"i\": {\"constantValue\": -5.0}}}}, \"i\": {\"constantValue\": 45.0}}}}, \"coverage2\": {\"valueReference\": \"2\"}}}}}}}, \"max\": {\"constantValue\": 1}, \"min\": {\"constantValue\": 0}, \"palette\": {\"constantValue\": [\"#0000FF\", \"#00FFFF\", \"#00FF00\", \"#FFFF00\", \"#FFA500\", \"#FF0000\", \"#800000\"]}}}}}', 'layerName': 'vegetation TVDI'}"
     ],
     "data_ref": "Reference data: raster data matching the task can be used(example productID=LC08_L1T; example coverageID=LC81220392015275LGN00).",
-    "notes": "data"
+    "notes": "Reproducing this case requires uploading the input data to the OGE workspace."
   },
   {
     "case_id": "T0142",

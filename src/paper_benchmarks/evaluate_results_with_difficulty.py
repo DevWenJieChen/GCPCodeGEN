@@ -10,10 +10,10 @@ import itertools
 
 
 # =========================
-# Configuration section argparse Note: see the related implementation logic.
+# Experiment configuration
 # =========================
-RUN_DIR = Path("benchmarks_results/20260428_022501_llama-3.3-70b-instruct")  # TODO:  run_id Note: see the related implementation logic.
-EXPERIMENTS = ["OURS", "woIU", "woKR", "IOP"]          # TODO: Adjust as needed
+RUN_DIR = Path("benchmarks_results/20260428_022501_llama-3.3-70b-instruct")  # Set this to the experiment output directory
+EXPERIMENTS = ["OURS", "woIU", "woKR", "IOP"]          # Experiment subdirectories to evaluate
 OUT_SUMMARY_JSON = "metrics_summary.json"
 OUT_CASE_CSV = "metrics_by_case.csv"
 BENCHMARK_META_PATH = Path("data_json/benchmark_with_dag_rebalanced.json")
@@ -24,7 +24,7 @@ EXPORT_DOT_ONLY_FAILED = False
 
 EDGE_WEIGHT = 0.7                 # Sim = w*F1_E + (1-w)*F1_V
 BRUTE_FORCE_MATCH_LIMIT = 7       # Use exhaustive optimal matching when min(m,n) <= 7; otherwise use greedy matching
-# Missing-value placeholder for Step3 (generated code cannot form a DAG)
+# Sentinel for structural metrics when a DAG comparison is unavailable
 MISSING_METRIC = -1.0
 # Depth-binning bucket width (A1)
 DEPTH_BIN_SIZE = 3
@@ -945,13 +945,11 @@ def infer_graph_from_code_ast(code: Optional[str], rec: Dict[str, Any]) -> Tuple
 
 
 # =========================
-# Reserved: CorrectnessScore is time-consuming and handled by another implemented script; ignore it here
+# Semantic correctness is scored separately by correctness_judges_batch.py.
 # =========================
 def score_correctness_llm(rec: Dict[str, Any]) -> Tuple[Optional[float], str]:
     """
-    - Inputs may include generated code / verify_report / data_ref / gold_code / gold_dag, etc.
-    - Output a 0-10 score (or normalize before further processing).
-
+    Leave the score unset for the separate semantic correctness merge.
     """
     return None, "todo"
 
@@ -1183,22 +1181,17 @@ def merge_graphs(graphs: List[Graph], prefix_fmt: str = "d{idx}::") -> Graph:
 # ==========================================================
 def extract_pred_graphs(rec: Dict[str, Any]) -> Tuple[List[Graph], str]:
     """
-     Priority for pred graph sources (minimal framework):
-    1) If verify_report contains dag_json: build graphs directly from dag_json.
-    2) Otherwise: infer graphs from code
-
-    Return: (graph_or_none, reason)
-    reason:
-      - ok / dag_json_missing / verify_report_not_dict / dag_parse_failed
-      - code_llm_todo / code_llm_no_code
+    Build graphs from the verification report when it contains a DAG.
+    Otherwise, infer graphs from the generated Python code using its AST.
+    Return the graph list and an extraction status.
 
     """
     result = rec.get("result", {}) or {}
-    # 1) verify_report.dag_json Note: see the related implementation logic.
+    # Read DAGs returned by platform verification.
     vr = parse_maybe_json_or_pyobj(result.get("verify_report"))
     if isinstance(vr, dict):
         dag_json = vr.get("dag_json")
-        # [MOD] dag_json  str  list[str] Note: see the related implementation logic.
+        # Treat a single DAG as a one-item list.
         dag_items: List[Any] = []
         if isinstance(dag_json, list):
             dag_items = dag_json
@@ -1219,7 +1212,7 @@ def extract_pred_graphs(rec: Dict[str, Any]) -> Tuple[List[Graph], str]:
                 return graphs, f"ok_multi(n={len(dag_items)},ok={len(graphs)},fail={failed})"
             return graphs, f"ok_multi(n={len(dag_items)})"
 
-    # fallback: code->LLM（placeholder）
+    # If verification provides no DAG, infer the workflow from the generated code AST.
     ps = rec.get("pipeline_state", {}) or {}
     code = ps.get("code") or (result.get("code") if isinstance(result, dict) else None)
     graphs, r = infer_graph_from_code_ast(code, rec)
@@ -1232,7 +1225,7 @@ def extract_pred_graphs(rec: Dict[str, Any]) -> Tuple[List[Graph], str]:
 # ==========================================================
 def extract_gold_graphs(rec: Dict[str, Any]) -> Tuple[List[Graph], str]:
     """
-    The gold dag is stored in rec["case"]["target_dag"]; the dataset may contain placeholders.
+    Read reference workflows from rec["case"]["target_dag"]. Older records may contain a missing-DAG marker.
     """
     case = rec.get("case", {}) or {}
     gold_raw = case.get("target_dag")
@@ -1293,8 +1286,8 @@ def main():
         "experiments": [],
         "notes": {
             "structure_metrics": "Step3 implemented: per-DAG F1(V)/F1(E), depth-binned edge labels, size-penalized Sim for matching; aggregated by /max(m,n).",
-            "correctness": "TODO: Step5 correctness scoring handled in another script.",
-            "pred_graph": "pred_graph tries dag_json first (even if verify_ok=False), else fallback to code->AST.",
+            "correctness": "Semantic correctness is scored by correctness_judges_batch.py and merged by summary_all_results_with_difficulty.py.",
+            "pred_graph": "Use a DAG from the verification report when available, including when verification fails. Otherwise infer the workflow from the generated code AST.",
         }
     }
 
@@ -1356,7 +1349,7 @@ def main():
             NMR = MISSING_METRIC
             EMR = MISSING_METRIC
             TS = MISSING_METRIC
-            ApproxGED = None  # TODO（add proxy-GED later if needed）
+            ApproxGED = None  # Reserved for a graph edit distance estimate
 
             vr_obj = parse_maybe_json_or_pyobj(verify_report_raw)
             dag_json_explicit_empty = (
@@ -1396,7 +1389,7 @@ def main():
                     return 1
                 return None
 
-            # Step5 Correctness placeholder interface
+            # This report receives semantic scores during the separate merge step.
             corr_score, _corr_reason = score_correctness_llm(rec)
 
             # Size statistics: to preserve old field semantics, still use the merged overall size
@@ -1439,7 +1432,7 @@ def main():
                 "ApproxGED": ApproxGED,
                 "TS": TS,
 
-                # TODO Step5: correctness score (0-10)
+                # Per-case semantic score populated when judge results are merged.
                 "CorrectnessScore": corr_score,
             })
             # [ADD] Export DOT (visualization records)
@@ -1473,7 +1466,7 @@ def main():
             "EMR_mean": mean_excluding_missing(emr_vals),
             "TS_mean": mean_excluding_missing(ts_vals),
 
-            # TODO Step5
+            # Mean semantic score populated when judge results are merged.
             "Correctness": None,
             "difficulty_counts": {
                 "简单": difficulty_counter.get("简单", 0),

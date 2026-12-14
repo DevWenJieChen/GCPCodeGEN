@@ -295,18 +295,6 @@ Benchmark outputs are written to `benchmarks_results/`, including per-case recor
 
 ---
 
-## 📦 Notes for Public Release
-
-Before releasing this repository, please check the following items:
-
-- Remove private API keys, Milvus tokens, internal endpoints, and local paths.
-- Confirm whether the OGE SDK wheel can be redistributed publicly.
-- Replace placeholder figure paths with final images.
-- Add a license file if the project is intended for open-source distribution.
-- Add citation information after the corresponding paper is available.
-
----
-
 ## 📖 Citation
 
 If you use GCPCodeGEN in academic work, please cite the corresponding paper once it is published.
