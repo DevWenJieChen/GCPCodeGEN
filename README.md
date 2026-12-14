@@ -89,8 +89,8 @@ The benchmark covers five representative categories of geospatial computing task
 | --------------------------- | -----: |---------:| -----: | ------: |
 | Image Processing            |     10 |       11 |      0 |      21 |
 | Quantitative Remote Sensing |     24 |       17 |     10 |      51 |
-| Spatiotemporal Statistics   |     11 |        9 |      3 |      23 |
-| Terrain Analysis            |     10 |        6 |     10 |      26 |
+| Spatiotemporal Statistics   |     10 |        6 |     10 |      26 |
+| Terrain Analysis            |     11 |        9 |      3 |      23 |
 | Spatial Analysis            |      6 |        7 |     13 |      26 |
 | **Total**                   | **61** |   **50** | **36** | **147** |
 
